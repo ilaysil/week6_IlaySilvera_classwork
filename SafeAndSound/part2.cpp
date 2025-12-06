@@ -11,6 +11,12 @@ char* safe_string_copy(char* dest, unsigned int destsize, char* src)
 	char* ret = dest;
 	for (unsigned int i = 0; i < srcsize * sizeof(*src); i++)
 		*dest++ = *src++;
+	
+	for (size_t i = srcsize * sizeof(*src); i < destsize; i++)
+	{
+		*dest++ = NULL;
+	}
+
 	return ret;
 }
 
@@ -19,7 +25,7 @@ char* safe_string_copy(char* dest, unsigned int destsize, char* src)
 void part2()
 {
 	char password[] = "secret";
-	char dest[BUF_SIZE] = "0";
+	char dest[BUF_SIZE];
 	char src[] = "hello world!";
 
 	safe_string_copy(dest, BUF_SIZE, src);
